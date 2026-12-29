@@ -1,0 +1,13 @@
+node_modules/
+.env*
+*.local.*
+*.log
+*.db*
+*.jsonl
+*.zip
+binding.json
+pending.json
+sidecar.json
+coverage/
+.DS_Store
+Thumbs.db
