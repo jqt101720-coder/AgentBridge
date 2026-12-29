@@ -28,6 +28,13 @@ function fake() {
 }
 
 test('offline demonstration',async()=>assert.equal((await demo()).status,'ok'));
+test('resume distinguishes an empty queue from an unavailable or malformed status',async()=>{
+  for (const state of [{status:'check_manually'},null,{status:'online'},{status:'online',pending:'invalid'}]) {
+    const result=await request(async q=>{assert.equal(q.op,'status');return state;},['resume']);
+    assert.equal(result.status,'check_manually');
+  }
+  assert.equal((await request(async()=>({status:'online',pending:null}),['resume'])).status,'no_pending');
+});
 test('strict text validation, no accidental send',async()=>{
   for (const s of ['','--help','x'.repeat(12001),'x\0','<USER_REQUEST>']) assert.equal(valid(s),false);
   const x=fake();

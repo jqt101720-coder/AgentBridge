@@ -1,4 +1,8 @@
-# AgentBridge · v0.1.0 中文指南
+# AgentBridge · v0.1.1 中文指南
+
+[下载 Windows ZIP](https://github.com/jqt101720-coder/AgentBridge/releases/download/v0.1.1/agentbridge-0.1.1.zip) · [版本记录](https://github.com/jqt101720-coder/AgentBridge/releases)
+
+本次修复了续取时的状态误报。如果无法确认是否有待取回复，`resume` 会返回 `check_manually`。请先核对原会话，避免重复发送。
 
 **在终端或 Codex 里，向 Antigravity 桌面端已有的一条对话提问，并自动取回文字答复。**
 
@@ -61,7 +65,7 @@ $OutputEncoding = [Text.UTF8Encoding]::new($false)
 
 工具在投递前记录位置和问题摘要，只核对新增记录。遇到插话、文件截断、超过 8 MiB 的新增内容或格式异常时，可能需要手动核对。完成判断依赖会话空闲和回答稳定 4 秒，无法保证所有长任务都能准确识别。
 
-Google 公开了 [Sidecar 投递机制](https://antigravity.google/docs/sidecars/) 和 [Hooks 记录路径](https://antigravity.google/docs/hooks/)。部分命令参数、SQLite 索引及事件字段可能随应用升级变化。本版从 ZIP 全新解压后，在一台 Windows 电脑上使用 Node.js 26.13.1 和 Antigravity 2.43.1 完成了一次真实文字收发。测试通过临时配置启用 Sidecar，未验证界面手动启用流程、其他电脑或其他版本。
+Google 公开了 [Sidecar 投递机制](https://antigravity.google/docs/sidecars/) 和 [Hooks 记录路径](https://antigravity.google/docs/hooks/)。部分命令参数、SQLite 索引及事件字段可能随应用升级变化。v0.1.0 在一台 Windows 电脑上使用 Node.js 26.13.1 和 Antigravity 2.43.1 完成了一次真实文字收发，测试通过临时配置启用 Sidecar。v0.1.1 使用模拟数据验收，未验证界面手动启用流程、其他电脑或其他版本。
 
 ## 停用和卸载
 

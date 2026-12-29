@@ -1,12 +1,14 @@
-# AgentBridge · v0.1.0
+# AgentBridge · v0.1.1
 
 **Windows preview · Node.js 24+ · MIT · No runtime dependencies**
 
 Ask an existing Antigravity desktop conversation a question from Codex or another CLI, then collect its text reply. One local binding, one outstanding request. No screen control, clipboard automation or hosted bridge.
 
-[中文说明](README.zh-CN.md) · [Security](SECURITY.md) · [Codex instructions](SKILL.md)
+[Download Windows ZIP](https://github.com/jqt101720-coder/AgentBridge/releases/download/v0.1.1/agentbridge-0.1.1.zip) · [中文说明](README.zh-CN.md) · [Security](SECURITY.md) · [Codex instructions](SKILL.md)
 
-> Independent experimental project. No affiliation with Google or OpenAI. The Windows adapter depends on version-specific desktop storage. One live text round trip passed from a fresh ZIP extraction on Windows with Node.js 26.13.1 and Antigravity 2.43.1. The test used temporary configuration to enable the Sidecar. Manual UI activation and other machines or versions remain unverified.
+> Independent experimental project. No affiliation with Google or OpenAI. The Windows adapter depends on version-specific desktop storage. Version 0.1.0 passed one live text round trip on Windows with Node.js 26.13.1 and Antigravity 2.43.1 using temporary Sidecar configuration. Version 0.1.1 was tested with synthetic data. Manual UI activation and other machines or versions remain unverified.
+
+**What's new** · When status is unavailable or malformed, `resume` now returns `check_manually` instead of reporting an empty queue. Check the original conversation before retrying.
 
 ## Try it offline
 
